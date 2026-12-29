@@ -19,9 +19,7 @@ const description =
   <section class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Selected work' }]} />
-      <p class="label">Portfolio</p>
       <h1>Selected work</h1>
-      <p class="lede">Property photography, aerial images, floor plans and digital declutter examples.</p>
       <div class="filter-bar" role="group" aria-label="Filter portfolio">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
@@ -33,37 +31,34 @@ const description =
     </div>
   </section>
 
-  <section class="wrap collection gallery-grid" data-collection="photography">
-    <h2>Victorian terrace · Cremorne</h2>
-    <div class="frame-wide">
-      <GalleryItem item={images.cremorne02} sizes="100vw" loading="eager" />
-    </div>
+  <section class="wrap collection gallery-grid portfolio-grid" data-collection="photography">
     <div class="frame-pair">
+      <GalleryItem item={images.cremorne02} sizes="(min-width: 760px) 50vw, 100vw" loading="eager" />
       <GalleryItem item={images.cremorne03} sizes="(min-width: 760px) 50vw, 100vw" />
-      <GalleryItem item={images.cremorne04} sizes="(min-width: 760px) 50vw, 100vw" />
+    </div>
+    <div class="frame-wide">
+      <GalleryItem item={images.cremorne04} sizes="100vw" />
     </div>
     <div class="frame-wide">
       <GalleryItem item={images.cremorne01} sizes="100vw" />
     </div>
   </section>
 
-  <section class="wrap collection gallery-grid" data-collection="photography">
-    <h2>Apartment · Melbourne CBD</h2>
-    <div class="frame-wide">
-      <GalleryItem item={images.melbourneCbd01} sizes="100vw" />
-    </div>
+  <section class="wrap collection gallery-grid portfolio-grid" data-collection="photography">
     <div class="frame-pair">
+      <GalleryItem item={images.melbourneCbd01} sizes="(min-width: 760px) 50vw, 100vw" />
       <GalleryItem item={images.melbourneCbd02} sizes="(min-width: 760px) 50vw, 100vw" />
-      <GalleryItem item={images.melbourneCbd03} sizes="(min-width: 760px) 50vw, 100vw" />
+    </div>
+    <div class="frame-wide">
+      <GalleryItem item={images.melbourneCbd03} sizes="100vw" />
     </div>
     <div class="frame-wide">
       <GalleryItem item={images.melbourneCbd04} sizes="100vw" />
     </div>
   </section>
 
-  <section class="wrap collection gallery-grid" data-collection="drone">
-    <h2>Aerial perspectives</h2>
-    <p>These aerial images are separate examples. They are not presented as one property.</p>
+  <section class="wrap collection gallery-grid portfolio-grid" data-collection="drone">
+    <p class="caption">Aerial images are separate examples, not one property.</p>
     <div class="frame-wide">
       <GalleryItem item={images.hiddenValley} sizes="100vw" />
     </div>
@@ -81,16 +76,14 @@ const description =
     </div>
   </section>
 
-  <section class="wrap collection gallery-grid" data-collection="floor-plans">
-    <h2>Floor plans</h2>
+  <section class="wrap collection gallery-grid portfolio-grid" data-collection="floor-plans">
     <div class="frame-pair">
       <div class="plan-mat"><GalleryItem item={images.reservoirPlan} sizes="(min-width: 760px) 50vw, 100vw" /></div>
       <div class="plan-mat"><GalleryItem item={images.wollertPlan} sizes="(min-width: 760px) 50vw, 100vw" /></div>
     </div>
   </section>
 
-  <section class="wrap collection gallery-grid" data-collection="digital-declutter">
-    <h2>Digital declutter</h2>
+  <section class="wrap collection gallery-grid portfolio-grid" data-collection="digital-declutter">
     <div class="frame-pair">
       <GalleryItem item={images.pair2Before} sizes="(min-width: 720px) 440px, 100vw" />
       <GalleryItem item={images.pair2After} sizes="(min-width: 720px) 440px, 100vw" />

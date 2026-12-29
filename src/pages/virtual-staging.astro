@@ -38,33 +38,29 @@ import { site } from '../config/site';
   ])}
 >
   <section class="page-hero">
-    <div class="wrap">
-      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Virtual staging' }]} />
-      <p class="label">Virtual staging</p>
-      <h1>Virtual staging</h1>
-      <p class="lede">
-        Digital furniture can help buyers picture how an empty room could be used. Auz Gallery offers this service for Melbourne property campaigns. Request a quote with the images you want staged.
-      </p>
-      <p class="price">{site.prices.virtualStaging}</p>
-      <p class="notice">Approved before-and-after staging photographs are not available for this preview. This page is waiting for those photos.</p>
-      <p><a class="btn btn-primary" href="/contact/?service=virtual-staging">Request a virtual staging quote</a></p>
+    <div class="wrap editorial-split">
+      <div>
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Virtual staging' }]} />
+        <h1>Virtual staging</h1>
+        <p class="lede">
+          Digital furniture can help buyers picture how an empty room could be used. Request a quote with the images you want staged.
+        </p>
+        <p class="price">{site.prices.virtualStaging}</p>
+        <p><a class="btn btn-primary" href="/contact/?service=virtual-staging">Request a virtual staging quote</a></p>
+      </div>
+      <div>
+        <h2 class="how-title">How it works</h2>
+        <ol class="how-list">
+          <li>Send the suburb, the rooms to be staged and the images you want edited.</li>
+          <li>Digital furniture can be added to bedrooms, living and dining areas, games rooms and outdoor spaces.</li>
+          <li>Identify staged images as virtually staged when they appear in a listing.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap" style="display:grid;gap:32px">
-      <div>
-        <h2>Help buyers picture empty rooms as lived-in spaces</h2>
-        <p>Digital furniture can help an empty bedroom, living and dining area, games room or outdoor space read as a usable room in a listing.</p>
-      </div>
-      <div>
-        <h2>Useful when a property is vacant or lightly furnished</h2>
-        <p>Staging can give a campaign a clearer sense of scale and purpose when rooms are empty or only lightly furnished.</p>
-      </div>
-      <div>
-        <h2>Send the rooms you want staged</h2>
-        <p>Send the suburb, the rooms to be staged and the campaign date by which you need the edited images. Auz Gallery confirms the schedule when preparing the quote.</p>
-      </div>
+    <div class="wrap">
       <p class="notice">Virtually staged images should be clearly identified as virtually staged when they appear in a property listing. Edited images should not misrepresent the property's condition or permanent features.</p>
       <div class="related">
         <a href="/photography/">Property photography</a>

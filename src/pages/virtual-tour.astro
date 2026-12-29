@@ -36,37 +36,31 @@ import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
   ])}
 >
   <section class="page-hero">
-    <div class="wrap">
-      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Virtual tours' }]} />
-      <p class="label">Virtual tours</p>
-      <h1>Matterport 3D virtual tours</h1>
-      <p class="lede">
-        A Matterport 3D virtual tour lets prospective buyers walk through a property remotely, including buyers who cannot attend in person. Request a quote with the suburb and property type.
-      </p>
-      <p class="price">{site.prices.virtualTour}</p>
-      <p class="notice">An approved Matterport tour still is not available for this preview. This page is waiting for that image.</p>
-      <p><a class="btn btn-primary" href="/contact/?service=virtual-tour">Request a virtual tour quote</a></p>
+    <div class="wrap editorial-split">
+      <div>
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Virtual tours' }]} />
+        <h1>Matterport 3D virtual tours</h1>
+        <p class="lede">
+          A Matterport 3D virtual tour lets prospective buyers walk through a property remotely, including buyers who cannot attend in person.
+        </p>
+        <p class="price">{site.prices.virtualTour}</p>
+        <p><a class="btn btn-primary" href="/contact/?service=virtual-tour">Request a virtual tour quote</a></p>
+      </div>
+      <div>
+        <h2 class="how-title">How it works</h2>
+        <ol class="how-list">
+          <li>Send the suburb, property type and preferred timing.</li>
+          <li>Buyers can move through the rooms online and understand the layout.</li>
+          <li>The tour can help buyers who cannot attend an inspection in person.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap" style="display:grid;gap:32px">
-      <div>
-        <h2>Let buyers walk through the rooms online</h2>
-        <p>Buyers can move through the rooms online and understand the layout before, or instead of, an inspection.</p>
-      </div>
-      <div>
-        <h2>Remote viewing for interstate and time-poor buyers</h2>
-        <p>A virtual tour can help interstate, overseas or time-poor buyers explore the property remotely.</p>
-      </div>
-      <div>
-        <h2>Request a quote with the suburb and property type</h2>
-        <p>Send the suburb, property type and preferred timing. Auz Gallery confirms the schedule when preparing the quote.</p>
-      </div>
-      <div class="related">
-        <a href="/photography/">Property photography</a>
-        <a href="/floor-plans/">Floor plans</a>
-      </div>
+    <div class="wrap related">
+      <a href="/photography/">Property photography</a>
+      <a href="/floor-plans/">Floor plans</a>
     </div>
   </section>
 

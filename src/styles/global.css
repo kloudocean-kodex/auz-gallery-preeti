@@ -682,7 +682,46 @@ figcaption {
 }
 
 .page-hero {
-  padding: 40px 0 8px;
+  padding: 28px 0 8px;
+}
+
+.editorial-split {
+  display: grid;
+  gap: 32px;
+}
+
+.how-title {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.how-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 12px;
+  max-width: 42ch;
+}
+
+.how-list li {
+  color: var(--muted);
+}
+
+.portfolio-grid {
+  margin-block: 20px;
+}
+
+.portfolio-grid .frame-pair img {
+  max-height: 340px;
+  object-fit: cover;
+}
+
+@media (min-width: 860px) {
+  .editorial-split {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: start;
+  }
 }
 
 .page-hero + .section {
