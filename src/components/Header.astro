@@ -1,0 +1,73 @@
+---
+import { site, services } from '../config/site';
+import logo from '../assets/brand/auzgallery-logo.svg?url';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href;
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Auz Gallery — Home">
+      <img src={logo} alt="" width="279" height="62" />
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="/portfolio/" aria-current={isCurrent('/portfolio/') ? 'page' : undefined}>Portfolio</a>
+      <div class="services-menu">
+        <button
+          type="button"
+          aria-expanded="false"
+          aria-controls="services-panel"
+          data-services-button
+        >
+          Services
+        </button>
+        <div class="services-panel" id="services-panel" data-services-panel>
+          {
+            services.map((service) => (
+              <a href={service.path} aria-current={isCurrent(service.path) ? 'page' : undefined}>
+                {service.name}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a>
+      <a class="btn btn-primary" href="/contact/">Enquire</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-button>
+      Menu
+    </button>
+  </div>
+  <nav class="mobile-fallback wrap" aria-label="Mobile">
+    <a href="/portfolio/">Portfolio</a>
+    {services.map((service) => <a href={service.path}>{service.name}</a>)}
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="/contact/">Enquire</a>
+  </nav>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+  <div class="header-inner">
+    <a class="wordmark" href="/" aria-label="Auz Gallery — Home">
+      <img src={logo} alt="" width="279" height="62" />
+    </a>
+    <button class="menu-toggle" type="button" data-menu-close>Close</button>
+  </div>
+  <nav aria-label="Mobile primary">
+    <a href="/portfolio/" aria-current={isCurrent('/portfolio/') ? 'page' : undefined}>Portfolio</a>
+    <p class="label">Services</p>
+    {
+      services.map((service) => (
+        <a href={service.path} aria-current={isCurrent(service.path) ? 'page' : undefined}>
+          {service.name}
+        </a>
+      ))
+    }
+    <a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a>
+    <a href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a>
+    <a href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
+    <a href={site.whatsapp}>WhatsApp</a>
+  </nav>
+</div>

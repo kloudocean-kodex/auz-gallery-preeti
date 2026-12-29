@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GalleryItem from '../components/GalleryItem.astro';
+import Faq from '../components/Faq.astro';
+import { declutterPairs } from '../data/portfolio';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Digital decluttering for property photos Melbourne"
+  description="Digital declutter for Melbourne property photos: remove clutter or furniture, or swap furniture digitally, then disclose edited listing images."
+  path="/digital-declutter/"
+  jsonLd={jsonLd([
+    businessNode(),
+    {
+      '@type': 'Service',
+      name: 'Digital declutter',
+      serviceType: 'Digital declutter',
+      provider: { '@id': 'https://auzgallery.com.au/#business' },
+      areaServed: 'Melbourne, Victoria',
+      url: 'https://auzgallery.com.au/digital-declutter/',
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Digital declutter', path: '/digital-declutter/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Digital declutter' }]} />
+      <p class="label">Digital editing</p>
+      <h1>Digital declutter</h1>
+      <p class="lede">
+        Remove clutter or furniture from a photograph, or swap furniture digitally, so the room is easier to read. Request a quote with the images you want edited.
+      </p>
+      <p><a class="btn btn-primary" href="/contact/?service=digital-declutter">Request a declutter quote</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pair-grid">
+      {
+        declutterPairs.map((pair) => (
+          <article>
+            <h2>{pair.room}</h2>
+            <div class="pair">
+              <GalleryItem item={pair.before} sizes="(min-width: 720px) 440px, 100vw" loading={pair === declutterPairs[0] ? 'eager' : 'lazy'} />
+              <GalleryItem item={pair.after} sizes="(min-width: 720px) 440px, 100vw" />
+            </div>
+          </article>
+        ))
+      }
+      <p class="notice">These images show digital editing of furnishings and belongings. Edited listing images should be disclosed as digitally altered and should not misrepresent the property's condition or permanent features.</p>
+      <h2>Pricing and timing</h2>
+      <p>Request a quote for digital declutter. Auz Gallery confirms the schedule when preparing the quote. Please include the campaign date by which you need the edited images.</p>
+      <div class="related">
+        <a href="/photography/">Property photography</a>
+        <a href="/virtual-staging/">Virtual staging</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={[
+      { q: 'What can be changed digitally?', a: 'Digital declutter can remove clutter or furniture, and can swap furniture digitally. It is not used to conceal defects.' },
+      { q: 'How should edited images be identified?', a: 'Edited listing images should be disclosed as digitally altered and should not misrepresent the property’s condition or permanent features.' },
+    ]}
+  />
+</BaseLayout>

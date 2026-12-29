@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../config/site';
+import { breadcrumbNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Terms and image licensing draft | Auz Gallery"
+  description="Draft terms for the Auz Gallery preview. Confirm scope, price and usage rights directly with AUZ Gallery Pty Ltd before booking."
+  path="/terms/"
+  showDraft
+  jsonLd={jsonLd([
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Terms', path: '/terms/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap prose-measure">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Terms' }]} />
+      <h1>Terms & licensing</h1>
+      <p>This page is a draft for preview. Final licensing, cancellation, weather and refund terms will be supplied by the client.</p>
+      <p>Customers should confirm scope, price and usage rights directly with Auz Gallery.</p>
+      <p>The legal entity is {site.legalName}, ABN {site.abn}.</p>
+    </div>
+  </section>
+</BaseLayout>

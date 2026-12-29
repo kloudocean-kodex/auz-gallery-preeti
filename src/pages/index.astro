@@ -1,0 +1,150 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import Comparison from '../components/Comparison.astro';
+import { images } from '../data/portfolio';
+import { services, site } from '../config/site';
+import { businessNode, jsonLd, websiteNode } from '../lib/schema';
+
+const heroImage = await getImage({
+  src: images.melbourneCbd01.src,
+  format: 'avif',
+  width: 800,
+});
+
+const title = 'Real estate photography Melbourne | Auz Gallery';
+const description =
+  'Auz Gallery is an Epping-based property photography studio serving Melbourne real estate agents with photography, floor plans, drone imagery and 3D tours.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  jsonLd={jsonLd([businessNode(), websiteNode()])}
+  preloadImage={heroImage.src}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Melbourne property photography.</h1>
+        <p class="lede">
+          Interiors, exteriors, aerial photography, floor plans and 3D tours for real estate agents and property marketers.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact/">Request a shoot quote</a>
+          <a class="btn btn-secondary" href="/portfolio/">View selected work</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <Photo
+          src={images.melbourneCbd01.src}
+          alt={images.melbourneCbd01.alt}
+          caption={images.melbourneCbd01.caption}
+          sizes="(min-width: 960px) 58vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="spread spread-home">
+        <Photo src={images.cremorne03.src} alt={images.cremorne03.alt} caption="Hallway · Cremorne" sizes="(min-width: 900px) 55vw, 100vw" class="span-2" />
+        <Photo src={images.melbourneCbd03.src} alt={images.melbourneCbd03.alt} caption="Bedroom · Melbourne CBD" sizes="(min-width: 900px) 40vw, 100vw" />
+        <Photo src={images.meadow03.src} alt={images.meadow03.alt} caption="Aerial landmark callouts · Meadow Heights" sizes="(min-width: 900px) 40vw, 100vw" contain />
+        <div class="plan-mat">
+          <Photo src={images.reservoirPlan.src} alt={images.reservoirPlan.alt} caption="Floor plan and site plan · Reservoir" sizes="(min-width: 900px) 40vw, 100vw" contain />
+        </div>
+      </div>
+      <p style="margin-top:24px"><a href="/portfolio/">View full portfolio</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p>Auz Gallery helps property marketers show a property’s spaces, layout and surroundings.</p>
+      <div class="service-index">
+        {
+          services.map((service) => (
+            <div class="service-row">
+              <strong>{service.name}</strong>
+              <p style="margin:0">{service.summary}</p>
+              <span class="price">{service.priceLabel}</span>
+              <a href={service.path}>View {service.name.toLowerCase()}</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <h2>Day to dusk</h2>
+      <p class="muted">A daylight photograph of a Cremorne terrace, shown with the matching digital dusk enhancement.</p>
+      <Comparison id="home-compare" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split-73">
+      <div>
+        <h2>Across Melbourne</h2>
+        <p>
+          Auz Gallery is based in {site.base.suburb} and serves {site.serviceArea}. Portfolio work includes properties in northern and western Melbourne, as well as Cremorne and the Melbourne CBD. If your suburb is not listed, please enquire.
+        </p>
+        <div class="actions">
+          <a href="/photography/">Property photography</a>
+          <a href="/drone/">Drone photography</a>
+        </div>
+      </div>
+      <Photo
+        src={images.landBoundary.src}
+        alt={images.landBoundary.alt}
+        caption="Aerial land boundary overlay"
+        sizes="(min-width: 860px) 40vw, 100vw"
+        contain
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How an enquiry works</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Tell us about the property</h3>
+          <p>Send the suburb, property type and services you need.</p>
+        </div>
+        <div class="step">
+          <h3>Confirm the details</h3>
+          <p>We confirm the scope, price and availability with you.</p>
+        </div>
+        <div class="step">
+          <h3>Prepare for your shoot</h3>
+          <p>For on-site services, we confirm the arrangements before visiting the property.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Preparing your next property campaign?</h2>
+      <p>
+        Tell us about the property, the images you need and your preferred timing. We'll confirm the scope, availability and quote with you.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/contact/">Build your shoot enquiry</a>
+        <a class="btn btn-secondary" href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
+        <a class="btn btn-secondary" href={site.whatsapp}>WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import { images } from '../data/portfolio';
+import { candidateWidths } from '../lib/images';
+
+interface Props {
+  id?: string;
+}
+const { id = 'day-dusk' } = Astro.props;
+const day = images.cremorne02;
+const dusk = images.cremorne01;
+const widths = candidateWidths(day.src.width);
+---
+
+<div class="compare" data-compare>
+  <Picture
+    src={day.src}
+    alt={day.alt}
+    widths={widths}
+    sizes="(min-width: 960px) 1100px, 100vw"
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    width={day.src.width}
+    height={day.src.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="compare-after" data-compare-after style="clip-path: inset(0 0 0 50%);">
+    <Picture
+      src={dusk.src}
+      alt=""
+      widths={widths}
+      sizes="(min-width: 960px) 1100px, 100vw"
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      width={dusk.src.width}
+      height={dusk.src.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="compare-handle" data-compare-handle style="left:50%">
+    <span class="compare-knob" aria-hidden="true"></span>
+  </div>
+  <label class="sr-only" for={`${id}-range`}>Compare daylight and digital dusk photographs</label>
+  <input
+    id={`${id}-range`}
+    data-compare-range
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="50"
+    aria-label="Comparison position, 0 is daylight and 100 is digital dusk"
+  />
+</div>
+<div class="compare-controls">
+  <button class="btn btn-secondary" type="button" data-compare-set="0">Daylight</button>
+  <button class="btn btn-secondary" type="button" data-compare-set="100">Dusk</button>
+</div>
+<p class="caption">Victorian terrace · Cremorne — Daylight photograph and digital dusk enhancement.</p>

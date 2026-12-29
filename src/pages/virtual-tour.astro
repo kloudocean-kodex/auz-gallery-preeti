@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Matterport 3D tours Melbourne | Auz Gallery"
+  description="Matterport 3D virtual tours from $275 inc. help Melbourne buyers explore a property remotely, including buyers who cannot attend in person."
+  path="/virtual-tour/"
+  jsonLd={jsonLd([
+    businessNode(),
+    {
+      '@type': 'Service',
+      name: 'Matterport 3D virtual tours',
+      serviceType: '3D virtual tour',
+      provider: { '@id': 'https://auzgallery.com.au/#business' },
+      areaServed: 'Melbourne, Victoria',
+      url: 'https://auzgallery.com.au/virtual-tour/',
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'AUD',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: 275,
+          priceCurrency: 'AUD',
+        },
+      },
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Virtual tours', path: '/virtual-tour/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap editorial-split">
+      <div>
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Virtual tours' }]} />
+        <h1>Matterport 3D virtual tours</h1>
+        <p class="lede">
+          A Matterport 3D virtual tour lets prospective buyers walk through a property remotely, including buyers who cannot attend in person.
+        </p>
+        <p class="price">{site.prices.virtualTour}</p>
+        <p><a class="btn btn-primary" href="/contact/?service=virtual-tour">Request a virtual tour quote</a></p>
+      </div>
+      <div>
+        <h2 class="how-title">How it works</h2>
+        <ol class="how-list">
+          <li>Send the suburb, property type and preferred timing.</li>
+          <li>Buyers can move through the rooms online and understand the layout.</li>
+          <li>The tour can help buyers who cannot attend an inspection in person.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap related">
+      <a href="/photography/">Property photography</a>
+      <a href="/floor-plans/">Floor plans</a>
+    </div>
+  </section>
+
+  <Faq
+    items={[
+      { q: 'What does a walkthrough allow buyers to do?', a: 'A walkthrough lets prospective buyers explore a property remotely, including buyers who cannot attend in person.' },
+      { q: 'What is the starting price?', a: 'Virtual tours start from $275 inc.' },
+      { q: 'How do I request a quote?', a: 'Use the enquiry form and include the suburb, property type and preferred timing.' },
+    ]}
+  />
+</BaseLayout>
