@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import { images } from '../data/portfolio';
+import { site } from '../config/site';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Property photography studio in Epping | Auz Gallery"
+  description="Auz Gallery is an Epping-based property photography and marketing studio serving Melbourne real estate agents and property professionals."
+  path="/about/"
+  jsonLd={jsonLd([
+    businessNode(),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About' }]} />
+      <h1>About Auz Gallery</h1>
+      <p class="lede">{site.description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <Photo src={images.cremorne02.src} alt={images.cremorne02.alt} caption="Victorian terrace · Cremorne" sizes="(min-width: 860px) 50vw, 100vw" loading="eager" fetchpriority="high" />
+      <Photo src={images.melbourneCbd01.src} alt={images.melbourneCbd01.alt} caption="Bedroom · Melbourne CBD" sizes="(min-width: 860px) 50vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Greater Melbourne coverage</h2>
+      <p>
+        The studio is based in {site.base.suburb}, {site.base.region} {site.base.postcode}, and serves {site.serviceArea}. Coverage is general across Greater Melbourne. The places below are associated with the studio and its portfolio; they are not separate offices.
+      </p>
+      <h3>Northern and western Melbourne</h3>
+      <p>{site.portfolioAreas.northWest.join(', ')}.</p>
+      <h3>Inner Melbourne</h3>
+      <p>{site.portfolioAreas.inner.join(' and ')}.</p>
+      <p>If your suburb is not listed, please enquire.</p>
+      <p><a class="btn btn-primary" href="/contact/">Request a shoot quote</a></p>
+    </div>
+  </section>
+</BaseLayout>

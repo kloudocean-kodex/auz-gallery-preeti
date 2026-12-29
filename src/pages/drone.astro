@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GalleryItem from '../components/GalleryItem.astro';
+import Faq from '../components/Faq.astro';
+import { images } from '../data/portfolio';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Real estate drone photography Melbourne | Auz Gallery"
+  description="Drone photography and video for Melbourne homes, land and commercial property, including aerial views, boundaries and neighbourhood context."
+  path="/drone/"
+  jsonLd={jsonLd([
+    businessNode(),
+    {
+      '@type': 'Service',
+      name: 'Drone photography and video',
+      serviceType: 'Drone photography',
+      provider: { '@id': 'https://auzgallery.com.au/#business' },
+      areaServed: 'Melbourne, Victoria',
+      url: 'https://auzgallery.com.au/drone/',
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Drone photography', path: '/drone/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Drone photography' }]} />
+      <h1>Drone photography & video</h1>
+      <p class="lede">
+        Drone photography and video show a property from above, including land boundaries and neighbourhood context for homes, land and commercial sites. Auz Gallery provides this service for Melbourne property marketers. Request a quote and include any video requirements.
+      </p>
+      <p><a class="btn btn-primary" href="/contact/?service=drone">Request a drone quote</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <GalleryItem item={images.hiddenValley} sizes="100vw" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Land boundaries</h2>
+      <div class="two-col">
+        <GalleryItem item={images.meadow01} sizes="(min-width: 860px) 50vw, 100vw" />
+        <GalleryItem item={images.houseBoundary} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+      <div style="margin-top:20px">
+        <GalleryItem item={images.landBoundary} sizes="100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Neighbourhood and development</h2>
+      <div class="two-col">
+        <GalleryItem item={images.meadow03} sizes="(min-width: 860px) 50vw, 100vw" />
+        <GalleryItem item={images.glenroy} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+      <div style="margin-top:20px">
+        <GalleryItem item={images.development} sizes="100vw" />
+      </div>
+      <p class="notice">Boundary lines, dimensions and landmark markers are indicative visual guides. Check official property and planning documents for confirmed details.</p>
+      <h2>Pricing and timing</h2>
+      <p>Request a quote for drone photography or video. Auz Gallery confirms the schedule when preparing the quote. Please include your preferred shoot date and any video requirements.</p>
+      <div class="related">
+        <a href="/photography/">Property photography</a>
+        <a href="/floor-plans/">Floor plans</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={[
+      { q: 'What do aerial images show?', a: 'Aerial images can show the property, land boundaries and nearby landmarks or development context.' },
+      { q: 'Are boundary overlays exact?', a: 'Boundary lines, dimensions and landmark markers are indicative visual guides. Check official property and planning documents for confirmed details.' },
+      { q: 'How do I ask about drone video?', a: 'Include your video requirements in the enquiry, along with the suburb and preferred shoot date.' },
+    ]}
+  />
+</BaseLayout>

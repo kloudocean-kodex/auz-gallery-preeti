@@ -1,0 +1,11 @@
+/about-us        /about/       301
+/about-us/       /about/       301
+/contact-us      /contact/     301
+/contact-us/     /contact/     301
+/home            /             301
+/home/           /             301
+/hello-world     /             301
+/hello-world/    /             301
+/sitemap.xml     /sitemap-index.xml  301
+/wp-sitemap.xml  /sitemap-index.xml  301
+/sitemap_index.xml /sitemap-index.xml 301

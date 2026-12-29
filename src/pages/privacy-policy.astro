@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../config/site';
+import { breadcrumbNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Privacy policy draft | Auz Gallery"
+  description="Draft privacy information for the Auz Gallery preview: what the enquiry form collects, how drafts are sent, and how to contact the studio."
+  path="/privacy-policy/"
+  showDraft
+  jsonLd={jsonLd([
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Privacy policy', path: '/privacy-policy/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap prose-measure">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Privacy policy' }]} />
+      <h1>Privacy policy</h1>
+      <p>This page is a draft for preview. It describes the current website behaviour only.</p>
+      <h2>Information you enter</h2>
+      <p>The enquiry form can include your name, phone number, email address, suburb, services, and optional property or agency details.</p>
+      <h2>What this website does</h2>
+      <p>The enquiry builder does not itself transmit or save the enquiry. It prepares a summary for you to review. You choose whether to send that summary by email or WhatsApp.</p>
+      <h2>Hosting, email and WhatsApp</h2>
+      <p>Hosting providers may process technical request information such as IP address and browser details. Email and WhatsApp providers process messages you send through them.</p>
+      <h2>Contact</h2>
+      <p>To ask about privacy, contact Auz Gallery at <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}.</p>
+    </div>
+  </section>
+</BaseLayout>

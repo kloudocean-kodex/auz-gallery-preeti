@@ -1,0 +1,33 @@
+---
+import Photo from './Photo.astro';
+import type { PortfolioImage } from '../data/portfolio';
+
+interface Props {
+  item: PortfolioImage;
+  sizes: string;
+  loading?: 'eager' | 'lazy';
+}
+const { item, sizes, loading = 'lazy' } = Astro.props;
+---
+
+<div
+  class="gallery-item"
+  data-gallery-item
+  data-caption={item.caption}
+  data-full-size={item.fullSize ? 'true' : 'false'}
+  data-width={item.src.width}
+  data-height={item.src.height}
+  data-full-src={item.src.src}
+>
+  <button type="button" data-gallery-open class="gallery-open" style="all:unset;cursor:pointer;display:block;width:100%;">
+    <Photo
+      src={item.src}
+      alt={item.alt}
+      caption={item.caption}
+      sizes={sizes}
+      loading={loading}
+      contain={item.contain}
+      maxCssWidth={item.maxCssWidth}
+    />
+  </button>
+</div>

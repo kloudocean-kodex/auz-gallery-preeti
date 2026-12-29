@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GalleryItem from '../components/GalleryItem.astro';
+import { images } from '../data/portfolio';
+import { breadcrumbNode, jsonLd } from '../lib/schema';
+
+const title = 'Selected work | Auz Gallery property portfolio';
+const description =
+  'Browse selected Auz Gallery photography, drone images, floor plans and digital declutter examples from Melbourne property campaigns.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/portfolio/"
+  jsonLd={jsonLd([breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Selected work', path: '/portfolio/' }])])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Selected work' }]} />
+      <h1>Selected work</h1>
+      <p class="lede">A selection of property photography, aerial images, floor plans and digital editing examples.</p>
+      <div class="filter-bar" role="group" aria-label="Filter portfolio">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
+        <button type="button" data-filter="drone" aria-pressed="false">Drone & aerial</button>
+        <button type="button" data-filter="floor-plans" aria-pressed="false">Floor plans</button>
+        <button type="button" data-filter="digital-declutter" aria-pressed="false">Digital declutter</button>
+      </div>
+      <p class="live" data-filter-status aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap collection" data-collection="photography">
+    <h2>Victorian terrace · Cremorne</h2>
+    <GalleryItem item={images.cremorne02} sizes="100vw" loading="eager" />
+    <div class="two-col" style="margin-top:20px">
+      <GalleryItem item={images.cremorne01} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.cremorne03} sizes="(min-width: 860px) 50vw, 100vw" />
+    </div>
+    <div style="margin-top:20px;max-width:720px">
+      <GalleryItem item={images.cremorne04} sizes="(min-width: 860px) 60vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="wrap collection" data-collection="photography">
+    <h2>Apartment · Melbourne CBD</h2>
+    <GalleryItem item={images.melbourneCbd04} sizes="100vw" />
+    <div class="two-col" style="margin-top:20px">
+      <GalleryItem item={images.melbourneCbd01} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.melbourneCbd02} sizes="(min-width: 860px) 50vw, 100vw" />
+    </div>
+    <div style="margin-top:20px">
+      <GalleryItem item={images.melbourneCbd03} sizes="100vw" />
+    </div>
+  </section>
+
+  <section class="wrap collection" data-collection="drone">
+    <h2>Aerial perspectives</h2>
+    <p>These aerial images are separate examples. They are not presented as one property.</p>
+    <div class="two-col">
+      <GalleryItem item={images.hiddenValley} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.meadow01} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.meadow03} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.houseBoundary} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.landBoundary} sizes="(min-width: 860px) 50vw, 100vw" />
+      <GalleryItem item={images.glenroy} sizes="(min-width: 860px) 50vw, 100vw" />
+    </div>
+    <div style="margin-top:20px">
+      <GalleryItem item={images.development} sizes="100vw" />
+    </div>
+  </section>
+
+  <section class="wrap collection" data-collection="floor-plans">
+    <h2>Floor plans</h2>
+    <div class="two-col">
+      <div class="plan-mat"><GalleryItem item={images.reservoirPlan} sizes="(min-width: 860px) 50vw, 100vw" /></div>
+      <div class="plan-mat"><GalleryItem item={images.wollertPlan} sizes="(min-width: 860px) 50vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <section class="wrap collection" data-collection="digital-declutter">
+    <h2>Digital declutter</h2>
+    <div class="pair">
+      <GalleryItem item={images.pair2Before} sizes="(min-width: 720px) 440px, 100vw" />
+      <GalleryItem item={images.pair2After} sizes="(min-width: 720px) 440px, 100vw" />
+    </div>
+    <p><a href="/digital-declutter/">View all four digital declutter pairs</a></p>
+  </section>
+</BaseLayout>

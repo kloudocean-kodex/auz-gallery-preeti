@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Comparison from '../components/Comparison.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import GalleryItem from '../components/GalleryItem.astro';
+import { images } from '../data/portfolio';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+
+const title = 'Property photography Melbourne | Auz Gallery';
+const description =
+  'Property photography in Melbourne for residential, display home, short-stay and commercial campaigns. Request a quote from Auz Gallery in Epping.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/photography/"
+  jsonLd={jsonLd([
+    businessNode(),
+    {
+      '@type': 'Service',
+      name: 'Property photography',
+      serviceType: 'Property photography',
+      provider: { '@id': 'https://auzgallery.com.au/#business' },
+      areaServed: 'Melbourne, Victoria',
+      url: 'https://auzgallery.com.au/photography/',
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Property photography', path: '/photography/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Property photography' }]} />
+      <h1>Property photography</h1>
+      <p class="lede">
+        Property photography records the rooms, finishes and exterior of a home or commercial space so agents and marketers can present it clearly. Auz Gallery photographs properties for Melbourne real estate agents and property professionals. Request a quote with the suburb, property type and preferred shoot date.
+      </p>
+      <p><a class="btn btn-primary" href="/contact/?service=photography">Request a photography quote</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap lead-photo">
+      <Photo src={images.melbourneCbd04.src} alt={images.melbourneCbd04.alt} caption={images.melbourneCbd04.caption} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 id="residential">Residential photography</h2>
+      <p>Residential photography covers houses, townhouses and apartments prepared for sale or lease.</p>
+      <h2 id="bespoke">Bespoke photography</h2>
+      <p>Bespoke photography is arranged around the property and the campaign brief you provide.</p>
+      <h2 id="display-home">Display home photography</h2>
+      <p>Display home photography presents a builder’s display so buyers can see the layout and finishes.</p>
+      <h2 id="short-stay">Short-stay and Airbnb photography</h2>
+      <span id="AirBnB&HolidayRental12"></span>
+      <p>Short-stay photography is for hosts and property managers who need clear images of a rental property.</p>
+      <h2 id="commercial">Commercial photography</h2>
+      <p>Commercial photography covers workplaces, retail and other commercial property. The examples below are residential.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Victorian terrace · Cremorne</h2>
+      <p>The comparison shows a daylight photograph and a digital dusk enhancement of the same terrace. The dusk image was created digitally and is not an on-site twilight booking.</p>
+      <Comparison id="photo-compare" />
+      <div class="two-col" style="margin-top:28px">
+        <GalleryItem item={images.cremorne03} sizes="(min-width: 860px) 50vw, 100vw" />
+        <GalleryItem item={images.cremorne04} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Apartment · Melbourne CBD</h2>
+      <Photo src={images.melbourneCbd04.src} alt={images.melbourneCbd04.alt} caption={images.melbourneCbd04.caption} sizes="100vw" />
+      <div class="two-col" style="margin-top:20px">
+        <Photo src={images.melbourneCbd01.src} alt={images.melbourneCbd01.alt} caption={images.melbourneCbd01.caption} sizes="(min-width: 860px) 50vw, 100vw" />
+        <Photo src={images.melbourneCbd02.src} alt={images.melbourneCbd02.alt} caption={images.melbourneCbd02.caption} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+      <div style="margin-top:20px">
+        <Photo src={images.melbourneCbd03.src} alt={images.melbourneCbd03.alt} caption={images.melbourneCbd03.caption} sizes="100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Pricing and timing</h2>
+      <p>Request a quote for photography. Auz Gallery confirms the schedule when preparing the quote. Please include your preferred shoot date.</p>
+      <div class="related">
+        <a href="/floor-plans/">Floor plans</a>
+        <a href="/drone/">Drone photography</a>
+        <a href="/digital-declutter/">Digital declutter</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={[
+      {
+        q: 'Which properties does photography cover?',
+        a: 'Photography is available for residential, bespoke, display home, short-stay and commercial properties. Please describe the property when you request a quote.',
+      },
+      {
+        q: 'What should I include in a quote request?',
+        a: 'Include the suburb, property type, the services you need and your preferred shoot date.',
+      },
+      {
+        q: 'How does the digital dusk example differ from a daylight photograph?',
+        a: 'The Cremorne comparison pairs a daylight photograph with a digital dusk enhancement. It is not a photograph taken on site at twilight, and on-site twilight bookings are not offered on this page.',
+      },
+    ]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <a class="btn btn-primary" href="/contact/?service=photography">Request a photography quote</a>
+    </div>
+  </section>
+</BaseLayout>

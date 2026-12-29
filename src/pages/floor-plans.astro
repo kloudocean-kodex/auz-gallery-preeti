@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GalleryItem from '../components/GalleryItem.astro';
+import Faq from '../components/Faq.astro';
+import { images } from '../data/portfolio';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Real estate floor plans Melbourne | Auz Gallery"
+  description="2D, textured and 3D colour floor plans for Melbourne property campaigns. View Reservoir and Wollert examples, then request a floor plan quote."
+  path="/floor-plans/"
+  jsonLd={jsonLd([
+    businessNode(),
+    {
+      '@type': 'Service',
+      name: 'Floor plans',
+      serviceType: 'Real estate floor plans',
+      provider: { '@id': 'https://auzgallery.com.au/#business' },
+      areaServed: 'Melbourne, Victoria',
+      url: 'https://auzgallery.com.au/floor-plans/',
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Floor plans', path: '/floor-plans/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Floor plans' }]} />
+      <h1>Floor plans</h1>
+      <p class="lede">
+        Floor plans show room sizes, circulation and how a home sits on its site. Auz Gallery prepares plans for Melbourne agents and property marketers. Request a quote with the suburb and the plan type you need.
+      </p>
+      <p><a class="btn btn-primary" href="/contact/?service=floor-plans">Request a floor plan quote</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="plan-mat">
+        <GalleryItem item={{ ...images.reservoirPlan, caption: '2D floor plan and site plan · Reservoir' }} sizes="(min-width: 860px) 50vw, 100vw" loading="eager" />
+      </div>
+      <div class="plan-mat">
+        <GalleryItem item={images.wollertPlan} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Plan types</h2>
+      <div class="service-index">
+        <div class="service-row"><strong>2D standard floor plans</strong><p style="margin:0">Line plans that show rooms, openings and measurements.</p></div>
+        <div class="service-row"><strong>2D textured floor plans</strong><p style="margin:0">Plans with finishes indicated so rooms are easier to read.</p></div>
+        <div class="service-row"><strong>3D colour floor plans</strong><p style="margin:0">Colour plans that show furniture placement and room relationships.</p></div>
+      </div>
+      <h2>Pricing and timing</h2>
+      <p>Request a quote for floor plans. Auz Gallery confirms the schedule when preparing the quote. Please include the campaign date by which you need the plans.</p>
+      <div class="related">
+        <a href="/photography/">Property photography</a>
+        <a href="/drone/">Drone photography</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={[
+      { q: 'Which floor-plan types are offered?', a: 'Auz Gallery offers 2D standard floor plans, 2D textured floor plans and 3D colour floor plans.' },
+      { q: 'What do the two examples show?', a: 'The Reservoir example is a 2D floor plan and site plan. The Wollert example is a 3D colour floor plan.' },
+    ]}
+  />
+</BaseLayout>

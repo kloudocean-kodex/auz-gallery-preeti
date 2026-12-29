@@ -1,0 +1,36 @@
+---
+import { site, services } from '../config/site';
+import logoWhite from '../assets/brand/auzgallery-logo-white.svg?url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Auz Gallery — Home">
+        <img src={logoWhite} alt="" width="279" height="62" />
+      </a>
+      <p>{site.shortDescription} Based in {site.base.suburb}, serving {site.serviceArea}.</p>
+    </div>
+    <div>
+      <p class="label" style="color:var(--dark-muted)">Services</p>
+      {services.map((service) => <p><a href={service.path}>{service.name}</a></p>)}
+      <p><a href="/portfolio/">Portfolio</a></p>
+    </div>
+    <div>
+      <p class="label" style="color:var(--dark-muted)">Contact</p>
+      <p><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p><a href={site.whatsapp}>WhatsApp</a></p>
+      <p><a href={site.social.instagram}>Instagram</a></p>
+      <p><a href={site.social.facebook}>Facebook</a></p>
+    </div>
+  </div>
+  <div class="wrap legal-bar">
+    <span>© {year} {site.legalName}</span>
+    <span>ABN {site.abn}</span>
+    <a href="/privacy-policy/">Privacy Policy</a>
+    <a href="/terms/">Terms & Licensing</a>
+  </div>
+</footer>

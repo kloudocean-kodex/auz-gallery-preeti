@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbNode, businessNode, jsonLd } from '../lib/schema';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Virtual staging Melbourne | Auz Gallery"
+  description="Virtual staging for Melbourne property listings at $45 per image. Furnish bedrooms, living areas, games rooms and outdoor spaces digitally."
+  path="/virtual-staging/"
+  jsonLd={jsonLd([
+    businessNode(),
+    {
+      '@type': 'Service',
+      name: 'Virtual staging',
+      serviceType: 'Virtual staging',
+      provider: { '@id': 'https://auzgallery.com.au/#business' },
+      areaServed: 'Melbourne, Victoria',
+      url: 'https://auzgallery.com.au/virtual-staging/',
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'AUD',
+        price: 45,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: 45,
+          priceCurrency: 'AUD',
+          unitText: 'image',
+        },
+      },
+    },
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Virtual staging', path: '/virtual-staging/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Virtual staging' }]} />
+      <h1>Virtual staging</h1>
+      <p class="lede">
+        Virtual staging adds digital furniture to a photograph so buyers can picture how a room could be used. Auz Gallery offers this service for Melbourne property campaigns. The published price is {site.prices.virtualStaging}. Request a quote with the images you want staged.
+      </p>
+      <p class="price" style="font-size:1.5rem">{site.prices.virtualStaging}</p>
+      <p><a class="btn btn-primary" href="/contact/?service=virtual-staging">Request a virtual staging quote</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="display:grid;gap:32px">
+      <div>
+        <h2>What virtual furnishing can do</h2>
+        <p>Digital furniture can help an empty bedroom, living and dining area, games room or outdoor space read as a usable room in a listing.</p>
+      </div>
+      <div>
+        <h2>When it is useful</h2>
+        <p>Staging is useful when a property is vacant or lightly furnished and the campaign needs a clearer sense of scale and purpose.</p>
+      </div>
+      <div>
+        <h2>How to request it</h2>
+        <p>Send the suburb, the rooms to be staged and the campaign date by which you need the edited images. Auz Gallery confirms the schedule when preparing the quote.</p>
+      </div>
+      <p class="notice">Virtually staged images should be clearly identified as virtually staged when they appear in a property listing. Edited images should not misrepresent the property's condition or permanent features.</p>
+      <div class="related">
+        <a href="/photography/">Property photography</a>
+        <a href="/digital-declutter/">Digital declutter</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={[
+      { q: 'Which spaces can be staged?', a: 'Virtual staging can cover bedrooms, living and dining areas, games rooms and outdoor spaces.' },
+      { q: 'What is the published price?', a: 'Virtual staging is $45 per image.' },
+      { q: 'How should staged images be identified?', a: 'Virtually staged images should be clearly identified as virtually staged when they appear in a property listing.' },
+    ]}
+  />
+</BaseLayout>

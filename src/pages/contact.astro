@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { services, site } from '../config/site';
+import { breadcrumbNode, jsonLd } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Enquire about a shoot | Auz Gallery Melbourne"
+  description="Build a shoot enquiry for Auz Gallery. Review a draft, then send it yourself by email or WhatsApp. Call 0476 366 537 or write to auzgallery@gmail.com."
+  path="/contact/"
+  jsonLd={jsonLd([
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact/' },
+    ]),
+  ])}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact' }]} />
+      <h1>Enquire about a shoot</h1>
+      <p class="lede">This form prepares a draft for you to review and send. Nothing is sent or booked automatically.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap contact-layout">
+      <aside>
+        <h2>Direct contact</h2>
+        <p><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a href={site.whatsapp}>WhatsApp</a></p>
+        <p>{site.base.publicLocation}</p>
+        <p>Auz Gallery serves {site.serviceArea}. Please include your suburb in the enquiry.</p>
+      </aside>
+
+      <div>
+        <noscript>
+          <p>The interactive enquiry form needs JavaScript. You can still call, email or message Auz Gallery using the contact links on this page.</p>
+        </noscript>
+
+        <form class="form-grid" data-enquiry-form novalidate>
+          <div class="error-summary" data-error-summary hidden tabindex="-1"></div>
+          <label>Name
+            <input name="name" autocomplete="name" required />
+          </label>
+          <p class="hint">Either a phone number or an email address is sufficient.</p>
+          <label>Phone
+            <input name="phone" type="tel" autocomplete="tel" />
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" />
+          </label>
+          <label>Suburb
+            <input name="suburb" autocomplete="address-level2" required />
+          </label>
+          <fieldset>
+            <legend>Services needed</legend>
+            <div class="check-grid">
+              {services.map((service) => (
+                <label>
+                  <input type="checkbox" name="services" value={service.slug} />
+                  {service.name}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <details>
+            <summary>Add more details (optional)</summary>
+            <div class="form-grid" style="margin-top:16px">
+              <label>Property type
+                <select name="propertyType">
+                  <option value="">Select if known</option>
+                  <option>Residential</option>
+                  <option>Display home</option>
+                  <option>Short-stay / Airbnb</option>
+                  <option>Land / subdivision</option>
+                  <option>Commercial</option>
+                  <option>Other / not sure</option>
+                </select>
+              </label>
+              <label>Full property address
+                <input name="address" autocomplete="street-address" />
+              </label>
+              <label>Agency name
+                <input name="agency" autocomplete="organization" />
+              </label>
+              <label>Approximate size
+                <select name="size">
+                  <option value="">Select if known</option>
+                  <option>1–2 bedrooms</option>
+                  <option>3–4 bedrooms</option>
+                  <option>5+ bedrooms</option>
+                  <option>Land / commercial</option>
+                </select>
+              </label>
+              <label>Preferred timing
+                <input name="timing" />
+              </label>
+              <label>Notes
+                <textarea name="notes"></textarea>
+              </label>
+            </div>
+          </details>
+          <button class="btn btn-primary" type="submit">Review enquiry</button>
+        </form>
+
+        <section data-enquiry-review hidden tabindex="-1">
+          <h2>Review your enquiry</h2>
+          <p>Review your enquiry. Nothing is sent or booked automatically. Auz Gallery will confirm the details and availability with you.</p>
+          <div class="summary-list" data-enquiry-summary></div>
+          <p>Destination email: <span>{site.email}</span></p>
+          <div class="actions">
+            <a class="btn btn-primary" data-email-draft href={`mailto:${site.email}`}>Open email draft</a>
+            <a class="btn btn-secondary" data-whatsapp-draft href={site.whatsapp}>Open WhatsApp draft</a>
+            <button class="btn btn-secondary" type="button" data-copy-summary>Copy summary</button>
+            <button class="btn btn-secondary" type="button" data-edit-details>Edit details</button>
+          </div>
+          <p class="hint">Open email draft opens your email app. No message has been sent by this website. Send the draft from your email app or WhatsApp.</p>
+          <p class="live" data-copy-live aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
