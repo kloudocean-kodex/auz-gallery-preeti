@@ -36,9 +36,10 @@ const description =
   <section class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Property photography' }]} />
+      <p class="label">Photography</p>
       <h1>Property photography</h1>
       <p class="lede">
-        Property photography records the rooms, finishes and exterior of a home or commercial space so agents and marketers can present it clearly. Auz Gallery photographs properties for Melbourne real estate agents and property professionals. Request a quote with the suburb, property type and preferred shoot date.
+        Interior and exterior photographs for Melbourne listings. Request a quote with the suburb, property type and preferred shoot date.
       </p>
       <p><a class="btn btn-primary" href="/contact/?service=photography">Request a photography quote</a></p>
     </div>
@@ -46,7 +47,38 @@ const description =
 
   <section class="section">
     <div class="wrap lead-photo">
-      <Photo src={images.melbourneCbd04.src} alt={images.melbourneCbd04.alt} caption={images.melbourneCbd04.caption} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Photo src={images.melbourneCbd01.src} alt={images.melbourneCbd01.alt} caption={images.melbourneCbd01.caption} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap photo-strip">
+      <Photo src={images.cremorne02.src} alt={images.cremorne02.alt} caption={images.cremorne02.caption} sizes="(min-width: 760px) 33vw, 100vw" />
+      <Photo src={images.cremorne04.src} alt={images.cremorne04.alt} caption={images.cremorne04.caption} sizes="(min-width: 760px) 33vw, 100vw" />
+      <Photo src={images.melbourneCbd04.src} alt={images.melbourneCbd04.alt} caption={images.melbourneCbd04.caption} sizes="(min-width: 760px) 33vw, 100vw" />
+      <Photo src={images.cremorne03.src} alt={images.cremorne03.alt} caption={images.cremorne03.caption} sizes="(min-width: 760px) 33vw, 100vw" />
+      <Photo src={images.melbourneCbd03.src} alt={images.melbourneCbd03.alt} caption={images.melbourneCbd03.caption} sizes="(min-width: 760px) 33vw, 100vw" />
+      <Photo src={images.cremorne01.src} alt={images.cremorne01.alt} caption={images.cremorne01.caption} sizes="(min-width: 760px) 33vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap summary-cols">
+      <div>
+        <p class="label">Coverage</p>
+        <h2>Greater Melbourne</h2>
+        <p>Based in Epping, VIC 3076, serving Greater Melbourne.</p>
+      </div>
+      <div>
+        <p class="label">Photographs</p>
+        <h2>Interiors and exteriors</h2>
+        <p>Interior and exterior photographs for residential, display home, short-stay and commercial campaigns.</p>
+      </div>
+      <div>
+        <p class="label">Quotes</p>
+        <h2>Request a quote</h2>
+        <p>Photography is quoted for each property. Include the suburb, property type and preferred shoot date.</p>
+      </div>
     </div>
   </section>
 

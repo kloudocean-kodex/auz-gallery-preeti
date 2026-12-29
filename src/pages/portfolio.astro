@@ -19,70 +19,79 @@ const description =
   <section class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Selected work' }]} />
+      <p class="label">Portfolio</p>
       <h1>Selected work</h1>
-      <p class="lede">A selection of property photography, aerial images, floor plans and digital editing examples.</p>
+      <p class="lede">Property photography, aerial images, floor plans and digital declutter examples.</p>
       <div class="filter-bar" role="group" aria-label="Filter portfolio">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
-        <button type="button" data-filter="drone" aria-pressed="false">Drone & aerial</button>
-        <button type="button" data-filter="floor-plans" aria-pressed="false">Floor plans</button>
-        <button type="button" data-filter="digital-declutter" aria-pressed="false">Digital declutter</button>
+        <button type="button" data-filter="drone" aria-pressed="false">Drone & Aerial</button>
+        <button type="button" data-filter="floor-plans" aria-pressed="false">Floor Plans</button>
+        <button type="button" data-filter="digital-declutter" aria-pressed="false">Digital Declutter</button>
       </div>
       <p class="live" data-filter-status aria-live="polite"></p>
     </div>
   </section>
 
-  <section class="wrap collection" data-collection="photography">
+  <section class="wrap collection gallery-grid" data-collection="photography">
     <h2>Victorian terrace · Cremorne</h2>
-    <GalleryItem item={images.cremorne02} sizes="100vw" loading="eager" />
-    <div class="two-col" style="margin-top:20px">
-      <GalleryItem item={images.cremorne01} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.cremorne03} sizes="(min-width: 860px) 50vw, 100vw" />
+    <div class="frame-wide">
+      <GalleryItem item={images.cremorne02} sizes="100vw" loading="eager" />
     </div>
-    <div style="margin-top:20px;max-width:720px">
-      <GalleryItem item={images.cremorne04} sizes="(min-width: 860px) 60vw, 100vw" />
+    <div class="frame-pair">
+      <GalleryItem item={images.cremorne03} sizes="(min-width: 760px) 50vw, 100vw" />
+      <GalleryItem item={images.cremorne04} sizes="(min-width: 760px) 50vw, 100vw" />
+    </div>
+    <div class="frame-wide">
+      <GalleryItem item={images.cremorne01} sizes="100vw" />
     </div>
   </section>
 
-  <section class="wrap collection" data-collection="photography">
+  <section class="wrap collection gallery-grid" data-collection="photography">
     <h2>Apartment · Melbourne CBD</h2>
-    <GalleryItem item={images.melbourneCbd04} sizes="100vw" />
-    <div class="two-col" style="margin-top:20px">
-      <GalleryItem item={images.melbourneCbd01} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.melbourneCbd02} sizes="(min-width: 860px) 50vw, 100vw" />
+    <div class="frame-wide">
+      <GalleryItem item={images.melbourneCbd01} sizes="100vw" />
     </div>
-    <div style="margin-top:20px">
-      <GalleryItem item={images.melbourneCbd03} sizes="100vw" />
+    <div class="frame-pair">
+      <GalleryItem item={images.melbourneCbd02} sizes="(min-width: 760px) 50vw, 100vw" />
+      <GalleryItem item={images.melbourneCbd03} sizes="(min-width: 760px) 50vw, 100vw" />
+    </div>
+    <div class="frame-wide">
+      <GalleryItem item={images.melbourneCbd04} sizes="100vw" />
     </div>
   </section>
 
-  <section class="wrap collection" data-collection="drone">
+  <section class="wrap collection gallery-grid" data-collection="drone">
     <h2>Aerial perspectives</h2>
     <p>These aerial images are separate examples. They are not presented as one property.</p>
-    <div class="two-col">
-      <GalleryItem item={images.hiddenValley} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.meadow01} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.meadow03} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.houseBoundary} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.landBoundary} sizes="(min-width: 860px) 50vw, 100vw" />
-      <GalleryItem item={images.glenroy} sizes="(min-width: 860px) 50vw, 100vw" />
+    <div class="frame-wide">
+      <GalleryItem item={images.hiddenValley} sizes="100vw" />
     </div>
-    <div style="margin-top:20px">
-      <GalleryItem item={images.development} sizes="100vw" />
+    <div class="frame-pair">
+      <GalleryItem item={images.meadow01} sizes="(min-width: 760px) 50vw, 100vw" />
+      <GalleryItem item={images.meadow03} sizes="(min-width: 760px) 50vw, 100vw" />
+    </div>
+    <div class="frame-pair">
+      <GalleryItem item={images.houseBoundary} sizes="(min-width: 760px) 50vw, 100vw" />
+      <GalleryItem item={images.landBoundary} sizes="(min-width: 760px) 50vw, 100vw" />
+    </div>
+    <div class="frame-pair">
+      <GalleryItem item={images.glenroy} sizes="(min-width: 760px) 50vw, 100vw" />
+      <GalleryItem item={images.development} sizes="(min-width: 760px) 50vw, 100vw" />
     </div>
   </section>
 
-  <section class="wrap collection" data-collection="floor-plans">
+  <section class="wrap collection gallery-grid" data-collection="floor-plans">
     <h2>Floor plans</h2>
-    <div class="two-col">
-      <div class="plan-mat"><GalleryItem item={images.reservoirPlan} sizes="(min-width: 860px) 50vw, 100vw" /></div>
-      <div class="plan-mat"><GalleryItem item={images.wollertPlan} sizes="(min-width: 860px) 50vw, 100vw" /></div>
+    <div class="frame-pair">
+      <div class="plan-mat"><GalleryItem item={images.reservoirPlan} sizes="(min-width: 760px) 50vw, 100vw" /></div>
+      <div class="plan-mat"><GalleryItem item={images.wollertPlan} sizes="(min-width: 760px) 50vw, 100vw" /></div>
     </div>
   </section>
 
-  <section class="wrap collection" data-collection="digital-declutter">
+  <section class="wrap collection gallery-grid" data-collection="digital-declutter">
     <h2>Digital declutter</h2>
-    <div class="pair">
+    <div class="frame-pair">
       <GalleryItem item={images.pair2Before} sizes="(min-width: 720px) 440px, 100vw" />
       <GalleryItem item={images.pair2After} sizes="(min-width: 720px) 440px, 100vw" />
     </div>
